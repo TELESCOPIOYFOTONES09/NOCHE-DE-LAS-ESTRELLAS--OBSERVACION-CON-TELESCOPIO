@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Una Noche Bajo las Estrellas — Física Cuántica y el Cosmos</title>
+  <meta name="description" content="Folleto digital interactivo para el tour astronómico del 29 de noviembre de 2025 en Villahermosa, Tabasco. Tema: Física Cuántica y el Cosmos." />
+  <style>
+    :root{
+      --bg:#0b1020; --card:#0f1724; --muted:#9aa4b2; --accent:#7dd3fc; --glass: rgba(255,255,255,0.04);
+      --maxw:950px;
+      --ff: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:radial-gradient(1200px 600px at 10% 10%, rgba(125,211,252,0.04), transparent), var(--bg);color:#e6eef6;font-family:var(--ff);-webkit-font-smoothing:antialiased}
+    .wrap{max-width:var(--maxw);margin:18px auto;padding:18px}
+    header{display:flex;gap:16px;align-items:center}
+    .logo{width:68px;height:68px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#60a5fa);display:grid;place-items:center;font-weight:700;color:#032;box-shadow:0 8px 30px rgba(0,0,0,0.6)}
+    h1{margin:0;font-size:1.25rem}
+    p.lead{color:var(--muted);margin:6px 0 0;font-size:0.95rem}
+
+    .grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:16px}
+    @media(min-width:880px){.grid{grid-template-columns:320px 1fr}}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:12px;padding:14px;box-shadow:0 6px 24px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+    .muted{color:var(--muted);font-size:0.9rem}
+
+    .schedule{display:flex;flex-direction:column;gap:8px}
+    .slot{display:flex;align-items:center;gap:12px}
+    .time{min-width:72px;background:var(--glass);padding:6px 8px;border-radius:8px;text-align:center;font-weight:600}
+    .event{flex:1}
+    .small{font-size:0.88rem;color:var(--muted)}
+
+    .stations{display:grid;grid-template-columns:1fr;gap:10px}
+    @media(min-width:560px){.stations{grid-template-columns:1fr 1fr}}
+    .station h3{margin:0 0 6px}
+    .btn{display:inline-block;padding:8px 10px;border-radius:8px;background:linear-gradient(90deg,var(--accent),#60a5fa);color:#022; font-weight:700;border:none;cursor:pointer;text-decoration:none}
+
+    .actions{display:flex;gap:8px;flex-wrap:wrap}
+    footer{margin-top:14px;color:var(--muted);font-size:0.86rem;text-align:center}
+
+    /* Interactive timeline */
+    .timeline{display:flex;flex-direction:column;gap:8px}
+    .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 4px 14px rgba(125,211,252,0.14)}
+
+    /* Modal */
+    .modal{position:fixed;left:0;top:0;width:100%;height:100%;display:none;align-items:center;justify-content:center;padding:20px}
+    .modal.open{display:flex}
+    .modal .modal-card{max-width:900px;width:100%;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:16px;border-radius:12px}
+    .close{background:none;border:0;color:var(--muted);font-size:1rem}
+
+    /* small helpers */
+    .tag{display:inline-block;padding:4px 8px;background:rgba(255,255,255,0.03);border-radius:8px;font-size:0.82rem;color:var(--muted)}
+    .kbd{background:#061022;padding:6px 8px;border-radius:6px;font-weight:700}
+
+    .share{display:flex;gap:6px;align-items:center}
+    .qr{width:92px;height:92px;border-radius:8px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);display:grid;place-items:center}
+
+    a.link{color:var(--accent);text-decoration:underline}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">CE<br/>IO</div>
+      <div>
+        <h1>Una Noche Bajo las Estrellas: <small style="display:block;color:var(--muted)">La Física Cuántica y el Cosmos — 29 nov 2025 · Villahermosa</small></h1>
+        <p class="lead">Evento 17:00–21:00 h · Plaza pública · Organiza: Observatorio Ceiba Olmeca · Versión digital interactiva</p>
+      </div>
+    </header>
+
+    <div class="grid">
+      <aside class="card">
+        <h2 style="margin-top:0">Itinerario & datos rápidos</h2>
+        <p class="muted">Fecha: <strong>29/11/2025</strong><br> Ubicación: Villahermosa, Tabasco (lat: 17.83° N)</p>
+
+        <div style="margin-top:12px" class="schedule">
+          <div class="slot"><div class="time">16:30</div><div class="event"><strong>Montaje & pruebas</strong><div class="small">Verificación de filtros y alineación</div></div></div>
+          <div class="slot"><div class="time">17:00</div><div class="event"><strong>Observación solar</strong><div class="small">Filtro solar certificado — fotones y dualidad onda-partícula</div></div></div>
+          <div class="slot"><div class="time">17:30</div><div class="event"><strong>Bienvenida</strong><div class="small">Charla: De los átomos a las estrellas</div></div></div>
+          <div class="slot"><div class="time">18:00</div><div class="event"><strong>Observación: Luna & Saturno</strong><div class="small">Rotaciones por estaciones</div></div></div>
+          <div class="slot"><div class="time">19:00</div><div class="event"><strong>Cúmulos & galaxias</strong><div class="small">Pléyades, Andrómeda</div></div></div>
+          <div class="slot"><div class="time">20:00</div><div class="event"><strong>Mini charla</strong><div class="small">Entrelazamiento, decoherencia y observador</div></div></div>
+          <div class="slot"><div class="time">20:40</div><div class="event"><strong>Cierre</strong><div class="small">Reflexión colectiva</div></div></div>
+        </div>
+
+        <div style="margin-top:12px" class="muted">Recomendaciones rápidas:</div>
+        <ul class="muted" style="padding-left:18px;margin:8px 0 0">
+          <li>Usar luz roja / evitar flashes.</li>
+          <li>Respetar filas y equipos.</li>
+          <li>Sin impresiones — folleto digital para ahorrar papel.</li>
+          <li>Hashtag: <span class="tag">#NocheDeEstrellasVillahermosa</span></li>
+        </ul>
+
+        <div style="margin-top:12px" class="actions">
+          <button class="btn" onclick="openExternal('https://stellarium-web.org')">Abrir Stellarium Web</button>
+          <button class="btn" onclick="openModal('map')">Mapa horario</button>
+        </div>
+
+        <div style="margin-top:12px" class="muted">Compartir / QR</div>
+        <div style="display:flex;gap:8px;align-items:center;margin-top:8px">
+          <div class="qr" id="qr">QR</div>
+          <div style="flex:1">
+            <div class="small">Escanea para abrir este folleto en tu teléfono</div>
+            <div style="margin-top:6px" class="share"><button class="btn" onclick="copyLink()">Copiar enlace</button></div>
+          </div>
+        </div>
+
+      </aside>
+
+      <main>
+        <section class="card">
+          <h2>Tema central: Física Cuántica y el Cosmos</h2>
+          <p class="muted">Pequeños fragmentos del programa estarán ligados a conceptos cuánticos — fotones, saltos cuánticos, espectros, entrelazamiento y el papel del observador. Usa las tarjetas abajo en cada estación para lanzar animaciones y explicaciones simples para el público.</p>
+
+          <div style="margin-top:12px" class="stations">
+            <article class="card station" id="st-sun">
+              <h3>Estación 1 — Sol (17:00–17:20)</h3>
+              <div class="small">Tema: Fotones y dualidad onda-partícula. Observación solo con filtro solar certificado.</div>
+              <p class="muted" style="margin-top:8px">Actividad demo: muestra una animación de fotones y cómo inciden en sensores. Explica el efecto fotoeléctrico y su historia.</p>
+              <div style="margin-top:10px"><a class="btn" href="#" onclick="openExternal('https://stellarium-web.org')">Abrir pista solar</a></div>
+            </article>
+
+            <article class="card station" id="st-moon">
+              <h3>Estación 2 — Luna (17:30–21:00)</h3>
+              <div class="small">Tema: Reflexión de fotones y la línea del terminador.</div>
+              <p class="muted" style="margin-top:8px">Actividad demo: comparativa visual entre cráteres, crono de impacto y tomar foto por el ocular.</p>
+              <div style="margin-top:10px"><a class="btn" href="#" onclick="openModal('moon')">Ficha lunar</a></div>
+            </article>
+
+            <article class="card station" id="st-saturn">
+              <h3>Estación 3 — Saturno (18:15–20:30)</h3>
+              <div class="small">Tema: Dispersión, anillos y composición atmosférica vista por su espectro.</div>
+              <p class="muted" style="margin-top:8px">Actividad demo: explicación breve de resolución, apertura y por qué necesitamos telescopios grandes para ciertos detalles.</p>
+              <div style="margin-top:10px" class="actions"><a class="btn" href="#" onclick="openModal('saturn')">Ficha Saturno</a></div>
+            </article>
+
+            <article class="card station" id="st-clusters">
+              <h3>Estación 4 — Pléyades / Andrómeda (19:00–21:00)</h3>
+              <div class="small">Tema: Fusión nuclear, saltos cuánticos y la luz que vemos es historia.</div>
+              <p class="muted" style="margin-top:8px">Actividad demo: muestra en pantalla la diferencia entre cúmulo abierto y galaxia y una línea de tiempo del viaje de la luz.</p>
+              <div style="margin-top:10px" class="actions"><a class="btn" href="#" onclick="openModal('m31')">Ficha Andrómeda</a></div>
+            </article>
+          </div>
+
+        </section>
+
+        <section class="card" style="margin-top:12px">
+          <h2>Mini-charla: Entrelazamiento y decoherencia (20:00)</h2>
+          <p class="muted">Una explicación accesible para el público: qué significa que dos partículas estén "conectadas" y por qué la observación afecta al sistema. Actividad interactiva: breve juego con dos cubos correlacionados (analogía clásica) y una reflexión grupal.</p>
+        </section>
+
+        <section class="card" style="margin-top:12px">
+          <h2>Recursos & enlaces</h2>
+          <ul style="padding-left:18px;color:var(--muted)">
+            <li><a class="link" href="https://stellarium-web.org" target="_blank">Stellarium Web</a> — mapa estelar interactivo.</li>
+            <li><a class="link" href="https://theskylive.com" target="_blank">TheSkyLive</a> — efemérides y fases lunares.</li>
+            <li><a class="link" href="https://es.wikipedia.org/wiki/F%C3%ADsica_cu%C3%A1ntica" target="_blank">Lectura: Física cuántica (introducción)</a></li>
+          </ul>
+        </section>
+
+      </main>
+    </div>
+
+    <footer>
+      <div class="small">Si quieres que personalice la URL/QR con tu dominio o genere una versión offline (archivo .html listo para USB) dime y lo preparo.</div>
+    </footer>
+  </div>
+
+  <!-- Modal template -->
+  <div class="modal" id="modal">
+    <div class="modal-card card" role="dialog" aria-modal="true">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <strong id="modal-title">Ficha</strong>
+        <button class="close" onclick="closeModal()">Cerrar ✖</button>
+      </div>
+      <div id="modal-body" style="max-height:60vh;overflow:auto"></div>
+    </div>
+  </div>
+
+  <script>
+    // Config
+    const baseLink = location.href; // usado para copiar
+    const lat = 17.83, lng = -92.93; // Villahermosa (aprox) 
+    const eventDate = '2025-11-29';
+
+    function openExternal(url){ window.open(url, '_blank') }
+
+    // Modal content
+    const fichas = {
+      moon: `
+        <h3>Luna — Ficha</h3>
+        <p class="muted">Observación: 17:30–21:00 · Tema cuántico: reflexiones de fotones.</p>
+        <p class="muted">Qué ver: cráteres (Copérnico, Tycho), mares y terminador. Actividad: foto por el ocular y comparativa con mapa lunar.</p>
+        <p class="muted"><strong>Enlace útil:</strong> <a class="link" href="https://theskylive.com/moon" target="_blank">TheSkyLive - Luna</a></p>
+      `,
+      saturn: `
+        <h3>Saturno — Ficha</h3>
+        <p class="muted">Observación: 18:15–20:30 · Tema cuántico: espectros y composición atmosférica.</p>
+        <p class="muted">Qué ver: anillos, división de Cassini y Titán si el seeing lo permite. Actividad: mostrar por qué mayor apertura mejora resolución.</p>
+        <p class="muted"><strong>Enlace útil:</strong> <a class="link" href="https://stellarium-web.org" target="_blank">Stellarium Web</a></p>
+      `,
+      m31: `
+        <h3>Andrómeda (M31) — Ficha</h3>
+        <p class="muted">Observación: 19:00–21:00 · Tema cuántico: fusión nuclear y el viaje de la luz.</p>
+        <p class="muted">Qué ver: galaxia difusa; explicar que la luz que vemos salió hace ~2.5 millones de años.</p>
+        <p class="muted"><strong>Enlace útil:</strong> <a class="link" href="https://theskylive.com/sky/objects/m31-Andromeda-Galaxy" target="_blank">TheSkyLive - M31</a></p>
+      `,
+      map: `
+        <h3>Mapa horario — posiciones recomendadas</h3>
+        <p class="muted">Horario sugerido (Villahermosa):</p>
+        <ul class="muted" style="padding-left:18px">
+          <li>Atardecer: ~17:25</li>
+          <li>Oscuridad útil: ~18:45</li>
+          <li>Luna: gibosa creciente (observación óptima en la primera parte de la noche)</li>
+        </ul>
+        <p class="muted">Abrir en Stellarium Web con la posición y fecha del evento para ver el mapa en vivo.</p>
+        <p class="muted"><button class="btn" onclick="openExternal('https://stellarium-web.org')">Abrir Stellarium Web</button></p>
+      `
+    }
+
+    function openModal(key){
+      document.getElementById('modal-title').textContent = (key==='map')? 'Mapa horario' : 'Ficha';
+      document.getElementById('modal-body').innerHTML = fichas[key] || '<p class="muted">Ficha no disponible</p>';
+      document.getElementById('modal').classList.add('open');
+    }
+    function closeModal(){ document.getElementById('modal').classList.remove('open') }
+
+    // QR (simple placeholder generation)
+    (function generateQR(){
+      try{
+        const qr = document.getElementById('qr');
+        const url = baseLink; // si se hospeda, apunta aquí
+        // usar API pública si existe: aquí se crea un QR con canvas (sin librerías)
+        const canvas = document.createElement('canvas'); canvas.width=92; canvas.height=92;
+        const ctx = canvas.getContext('2d'); ctx.fillStyle='#071226'; ctx.fillRect(0,0,92,92);
+        ctx.fillStyle='rgba(125,211,252,0.9)'; ctx.font='10px monospace'; ctx.fillText('QR',32,50);
+        qr.innerHTML=''; qr.appendChild(canvas);
+      }catch(e){ console.warn(e) }
+    })();
+
+    function copyLink(){ navigator.clipboard?.writeText(baseLink).then(()=>{ alert('Enlace copiado al portapapeles. Pega en tu navegador o compártelo.')}).catch(()=>{ prompt('Copia este enlace:', baseLink) }) }
+
+    // Prevent accidental navigation from important modal
+    window.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeModal() })
+
+  </script>
+</body>
+</html>
